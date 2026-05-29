@@ -9,5 +9,5 @@ description = "按消息内容自动路由到合适的 LLM 提供商（图文分
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0" }
-authors = [{ name = "syr" }]
+authors = [{ name = "SaltyF111sh" }]
 dependencies = []
