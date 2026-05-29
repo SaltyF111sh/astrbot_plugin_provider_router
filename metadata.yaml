@@ -1,0 +1,10 @@
+name: astrbot_plugin_provider_router
+display_name: Provider Router
+desc: "按消息内容自动路由到合适的 LLM 提供商（图文分离）"
+version: v1.3.0
+author: SaltyF111sh
+repo: https://github.com/SaltyF111sh/astrbot_plugin_provider_router
+keywords:
+  - provider
+  - router
+  - multimodal

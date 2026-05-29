@@ -1,0 +1,58 @@
+# Provider Router
+
+按消息内容自动路由到合适的 LLM 提供商——纯文字用一个模型，含图片/语音/视频时自动切换到另一个。
+
+## 安装
+
+在 AstrBot 插件市场搜索 **provider_router**，点击安装即可。
+
+或手动填入仓库地址：
+
+```
+https://github.com/SaltyF111sh/astrbot_plugin_provider_router
+```
+
+## 配置
+
+安装后在 AstrBot WebUI 管理面板的插件配置页设置：
+
+| 配置项 | 说明 |
+|--------|------|
+| `default_text_provider` | 纯文本消息默认使用的提供商，留空则由会话当前提供商处理 |
+| `default_multimodal_provider` | 多模态消息默认使用的提供商 |
+| `rules` | 平台/群组路由规则（JSON），空则仅使用兜底配置 |
+| `debug` | 开启后输出路由决策日志 |
+
+### rules 格式
+
+```json
+{
+  "platforms": {
+    "aiocqhttp": {
+      "text_provider": "deepseek/deepseek-v4-flash",
+      "multimodal_provider": "openai/gpt-4o",
+      "groups": {
+        "123456789": {
+          "text_provider": "openai/gpt-4o-mini"
+        }
+      }
+    }
+  }
+}
+```
+
+平台名如 `aiocqhttp`（QQ）、`weixin_oc`（微信）。群组规则可选，不设置则继承平台规则。
+
+## 工作原理
+
+每条消息进入时，插件拦截并检查：
+
+1. 消息中是否有 `Image` / `Record` / `Video` 组件？
+2. 根据来源平台和群组查找对应的提供商配置
+3. 通过 `event.set_extra("selected_provider", ...)` 通知 AstrBot
+
+优先级：群组规则 > 平台规则 > 兜底配置
+
+## 开源协议
+
+AGPL-3.0

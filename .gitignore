@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 调试日志
+router_debug.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,0 +1,24 @@
+{
+  "default_text_provider": {
+    "description": "纯文本消息默认使用的提供商 ID（兜底，未匹配任何平台规则时）",
+    "type": "string",
+    "default": "",
+    "hint": "留空则由会话当前提供商处理。例如: deepseek/deepseek-v4-flash"
+  },
+  "default_multimodal_provider": {
+    "description": "多模态消息默认使用的提供商 ID（兜底）",
+    "type": "string",
+    "default": ""
+  },
+  "rules": {
+    "description": "平台/群组路由规则（JSON）。空则仅使用兜底配置",
+    "type": "string",
+    "default": "",
+    "hint": "格式: {\"platforms\":{\"平台名\":{\"text_provider\":\"...\",\"multimodal_provider\":\"...\",\"groups\":{\"群号\":{}}}}}"
+  },
+  "debug": {
+    "description": "开启后输出路由决策日志（INFO 级别，可在 AstrBot 日志中查看）",
+    "type": "bool",
+    "default": false
+  }
+}
